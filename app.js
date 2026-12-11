@@ -144,7 +144,7 @@ if (backToTop) {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
-  var groups = '.section .eyebrow, .section h2, .section .lead, .panel, .mech-step, ' +
+  var groups = '.section .eyebrow, .section h2, .section .lead, .panel, .mech-step, .benefit, .benefit-points li, ' +
     '.receive article, .segments figure, .case, .steps article, .trust-list li, ' +
     '.faq details, .about-media, .about-content, .steps-cta';
   var els = document.querySelectorAll(groups);
