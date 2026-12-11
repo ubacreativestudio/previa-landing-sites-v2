@@ -146,7 +146,7 @@ if (backToTop) {
   }
   var groups = '.section .eyebrow, .section h2, .section .lead, .panel, .mech-step, ' +
     '.receive article, .segments figure, .case, .steps article, .trust-list li, ' +
-    '.faq details, .about-media, .about-content, .testimonials-note, .steps-cta';
+    '.faq details, .about-media, .about-content, .steps-cta';
   var els = document.querySelectorAll(groups);
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce || !('IntersectionObserver' in window)) {
