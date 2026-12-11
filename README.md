@@ -38,3 +38,10 @@ Oficial: https://www.sitesprofissionais.ubacreative.com.br/ (repo `Sites-Profiss
 ## Publicação
 
 Publicado via `~/workspace/uba-creative/prospeccao/publish-previa.py` (GitHub + Vercel, projeto novo `previa-landing-sites-v2`).
+
+## Atualização 11/12/2026 (pedido do Marlon: anunciar na semana seguinte)
+
+- **Copy Brasil inteiro / qualquer negócio / questionário online:** hero, faixa de pilares, "Para quem é" (estética/advocacia/contabilidade como especialidades, não limite), "Como funciona" reescrito com o questionário online (briefing https://forms.gle/6g7Lo8YWXJPNkaQC6) como passo 02 + CTA direto, FAQ com "Atendem outras cidades?" reescrita e nova pergunta "Como começo?", title/meta/OG sem "Manaus" como limite, JSON-LD ProfessionalService com areaServed Brasil.
+- **Movimento:** entrada animada do hero (fade-up escalonado), scroll reveal (IntersectionObserver) nas seções/cards, hover com elevação nos cards e zoom suave nas imagens de segmentos/cases, cabeçalho fixo com sombra ao rolar, pulso discreto no botão flutuante de WhatsApp, plano Premium levemente destacado no desktop. Tudo respeita `prefers-reduced-motion`.
+- **Logo oficial 2026:** marca transparente recortada e otimizada em `logo-oficial.webp` (cabeçalho/rodapé), `logo-oficial-grande.webp` (seção "Quem é a Ubá", sobre fundo marinho) e `favicon-oficial.webp`, geradas de `Logo_2026_-_Ub__Creative_Digital.png`.
+- Preservados: pacotes R$ 497/697/997, WhatsApp direto (número atual), formulário, Termos/Privacidade, OG, noindex, `META_PIXEL_ID` vazio, sem blog, sem depoimento inventado.
