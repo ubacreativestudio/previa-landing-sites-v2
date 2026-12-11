@@ -395,3 +395,58 @@ details p{color:var(--muted-d);margin:14px 0 0}
 #quem-e-a-uba .btn-secondary:hover{background:rgba(255,255,255,.08)}
 .testimonials-note{background:var(--paper-green);border-color:#8FB79E}
 .panel.accent,.plan.premium{background:#DDEEE2}
+
+/* ---------- mobile refinado + marquee (v2.3, 11/12/2026) ---------- */
+/* Faixa verde: letreiro horizontal suave em loop (movimento pedido pelo Marlon) */
+.strip{overflow:hidden;padding:14px 0}
+.strip-track{display:flex;width:max-content;animation:stripMarquee 30s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip-group{display:flex;align-items:center;gap:34px;padding-right:34px}
+.strip span{white-space:nowrap;display:inline-flex;align-items:center;gap:34px}
+.strip span::after{content:"";width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,.65);flex-shrink:0}
+@keyframes stripMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Micro-animação dos ícones quando o card entra */
+@keyframes iconPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.benefit.in .benefit-icon{animation:iconPop .55s cubic-bezier(.22,1,.36,1) both}
+
+@media(max-width:640px){
+  /* Cabeçalho compacto: logo menor, nome proporcional, CTA em uma linha */
+  .site-header .wrap{gap:10px;padding-block:8px}
+  .brand{gap:9px;min-height:40px}
+  .brand img{width:34px;height:34px}
+  .brand-name{font-size:19px}
+  .brand-name small{font-size:9.5px;letter-spacing:.24em;margin-top:2px}
+  .navlink{font-size:13px;white-space:nowrap;min-height:40px;padding:8px 14px;
+    border:1px solid var(--line-d);border-radius:99px;background:var(--navy-2)}
+  /* Respiros do hero mais enxutos */
+  .hero{padding:36px 0 40px}
+  .hero-grid{gap:24px}
+  .hero .intro{font-size:16.5px}
+  .pricelead{margin:20px 0 2px}
+  .hero-actions{margin-top:22px;gap:10px}
+  .hero-actions .btn{min-height:50px;padding:13px 18px;font-size:15px}
+  .hero-mockup figcaption{margin-top:8px}
+  .strip{padding:12px 0}
+  .strip span{font-size:12px}
+  /* Seções e cards */
+  .section{padding-block:48px}
+  .benefits{padding-bottom:84px}
+  .benefits-grid{margin-top:24px;gap:12px}
+  .benefit{padding:20px}
+  .benefit-icon{width:46px;height:46px;margin-bottom:12px}
+  .benefit h3{font-size:18px}
+  /* Entrada escalonada mais marcada no mobile */
+  .reveal-d1{transition-delay:.12s}.reveal-d2{transition-delay:.24s}.reveal-d3{transition-delay:.36s}
+  /* Flutuante compacto; voltar-ao-topo sai de cena no mobile */
+  .floating{right:12px;bottom:12px;min-height:44px;padding:10px 16px;font-size:14px}
+  .back-to-top{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .strip-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}
+  .strip-group{display:contents}
+  .strip-group[aria-hidden="true"]{display:none}
+  .strip span::after{display:none}
+  .benefit.in .benefit-icon{animation:none}
+}
