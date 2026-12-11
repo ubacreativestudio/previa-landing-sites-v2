@@ -65,7 +65,7 @@ const plans = [
 ];
 const target = document.querySelector('#plans');
 if (target) target.innerHTML = plans.map(function (p, i) {
-  return '<article class="plan' + (i === 2 ? ' premium' : '') + '"><div class="kicker">' + p.kicker + '</div><h3>' + p.name + '</h3><p class="desc">' + p.desc + '</p><small>Investimento de criação</small><div class="price">R$ ' + p.price + '<small>,00</small></div><ul>' + p.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p class="terms">' + p.terms + '</p><a class="btn contact" data-plan="' + p.name + ' — R$ ' + p.price + '" href="#qualificacao">' + p.cta + ' ↗</a></article>';
+  return '<article class="plan reveal reveal-d' + i + (i === 2 ? ' premium' : '') + '"><div class="kicker">' + p.kicker + '</div><h3>' + p.name + '</h3><p class="desc">' + p.desc + '</p><small>Investimento de criação</small><div class="price">R$ ' + p.price + '<small>,00</small></div><ul>' + p.items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p class="terms">' + p.terms + '</p><a class="btn contact" data-plan="' + p.name + ' — R$ ' + p.price + '" href="#qualificacao">' + p.cta + ' ↗</a></article>';
 }).join('');
 
 // Tabela comparativa (mesmos dados da landing atual).
@@ -94,7 +94,8 @@ const faq = [
   ['O domínio está incluso?', 'Nos pacotes Empresa Destaque e Site Premium, o domínio .com está incluso por um ano, sujeito à disponibilidade. A renovação custa R$ 197 por ano. O Posicionamento Digital utiliza .vercel.app.'],
   ['Meu site aparecerá no Google?', 'Destaque e Premium incluem SEO técnico. Premium inclui configuração inicial do Search Console. O Google decide sobre indexação e posicionamento; não há garantia de exibição.'],
   ['Qual o prazo e como funciona o pagamento?', 'Prazo, pagamento, revisões e escopo final são alinhados na proposta antes da contratação.'],
-  ['Atendem outras cidades?', 'Sim. Atendemos empresas e profissionais de todo o Brasil.'],
+  ['Atendem outras cidades?', 'Sim — atendemos todo o Brasil. A criação do site é 100% online: você responde um questionário sobre o seu negócio, aprova a prévia e o site entra no ar, sem precisar estar em Manaus.'],
+  ['Como começo? Preciso de reunião presencial?', 'Não. O processo começa pelo questionário online de briefing, que você responde pelo celular ou computador em poucos minutos. A partir das suas respostas, a Ubá cria o site e você aprova a prévia antes da publicação.'],
   ['O site garante vendas?', 'Não. Ele facilita a apresentação e o contato; vendas dependem também da oferta, divulgação e atendimento.']
 ];
 const f = document.querySelector('#faq');
@@ -134,3 +135,36 @@ if (backToTop) {
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
 }
+
+// Movimento: scroll reveal + sombra do cabeçalho ao rolar.
+(function () {
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  var groups = '.section .eyebrow, .section h2, .section .lead, .panel, .mech-step, ' +
+    '.receive article, .segments figure, .case, .steps article, .trust-list li, ' +
+    '.faq details, .about-media, .about-content, .testimonials-note, .steps-cta';
+  var els = document.querySelectorAll(groups);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('reveal', 'in'); });
+    document.querySelectorAll('.plan.reveal').forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  els.forEach(function (el, i) {
+    el.classList.add('reveal');
+    if (el.parentElement && el.parentElement.children.length > 1) {
+      var idx = Array.prototype.indexOf.call(el.parentElement.children, el);
+      if (idx > 0 && idx < 4) el.classList.add('reveal-d' + idx);
+    }
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+})();
