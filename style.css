@@ -93,6 +93,24 @@ em{font-style:normal;color:var(--green-soft)}
 .strip .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center}
 .strip span{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff}
 
+/* ---------- benefícios / gatilhos ---------- */
+.benefits{background:var(--navy-4);border-bottom:1px solid var(--line-d)}
+.benefits-grid{display:grid;gap:16px;margin-top:32px}
+.benefit{border:1px solid var(--line-d);border-radius:var(--radius);
+  background:var(--navy);padding:24px;transition:transform .25s ease,border-color .25s ease}
+.benefit:hover{transform:translateY(-4px);border-color:var(--green)}
+.benefit-icon{display:inline-flex;align-items:center;justify-content:center;
+  width:52px;height:52px;border-radius:50%;background:rgba(14,122,60,.18);
+  color:var(--green-soft);margin-bottom:16px}
+.benefit h3{margin:0 0 8px;color:var(--white);font-size:19px}
+.benefit p{color:var(--muted);font-size:15px;margin:0}
+.benefit-points{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px}
+.benefit-points li{padding-left:26px;margin:0;color:var(--muted);font-size:15px}
+.benefit-points li strong{color:var(--white)}
+@media(min-width:700px){.benefits-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .benefit-points{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}}
+@media(min-width:1024px){.benefits-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 /* ---------- panels / cards ---------- */
 .twocol{display:grid;gap:16px;margin-top:28px}
 .panel{border:1px solid var(--line-l);border-radius:var(--radius);background:var(--card-light);
