@@ -95,7 +95,7 @@ const faq = [
   ['Meu site aparecerá no Google?', 'Destaque e Premium incluem SEO técnico. Premium inclui configuração inicial do Search Console. O Google decide sobre indexação e posicionamento; não há garantia de exibição.'],
   ['Qual o prazo e como funciona o pagamento?', 'Prazo, pagamento, revisões e escopo final são alinhados na proposta antes da contratação.'],
   ['Atendem outras cidades?', 'Sim — atendemos todo o Brasil. A criação do site é 100% online: você responde um questionário sobre o seu negócio, aprova a prévia e o site entra no ar, sem precisar sair de onde você está.'],
-  ['Como começo? Preciso de reunião presencial?', 'Não. O processo começa pelo questionário online de briefing, que você responde pelo celular ou computador em poucos minutos. A partir das suas respostas, a Ubá cria o site e você aprova a prévia antes da publicação.'],
+  ['Como começo? Preciso de reunião presencial?', 'Não. O processo começa pelo questionário online de briefing, que enviamos para você após o primeiro contato e que você responde pelo celular ou computador em poucos minutos. A partir das suas respostas, a Ubá cria o site e você aprova a prévia antes da publicação.'],
   ['O site garante vendas?', 'Não. Ele facilita a apresentação e o contato; vendas dependem também da oferta, divulgação e atendimento.']
 ];
 const f = document.querySelector('#faq');
